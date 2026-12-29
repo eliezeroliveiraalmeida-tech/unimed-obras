@@ -154,7 +154,37 @@ async function importCSV(){
  }
  persist();render();const m=document.getElementById("importmsg");m.classList.remove("hide");m.textContent=added?added+" tópico(s) importado(s) para "+(supplierFromFile||"os fornecedores")+" na obra "+(projects.find(p=>p.id===selectedProjectId)?.name||"")+". Equalização atualizada.":"Nenhum tópico importado. Preencha a quantidade considerada e o preço unitário total nos tópicos cotados.";
 }
-function downloadSupplierTemplate(){let rows=[["fornecedor","codigo","descricao","unidade","quantidade","preco_unitario","referencia_orcamento","status","ressalvas"],...services.map(x=>["PREENCHER NOME DA CONSTRUTORA",x.code,x.desc,x.unit,x.qty,"","INFORMAR CÓDIGO E DESCRIÇÃO DO ITEM NO ORÇAMENTO","Contemplado integralmente",""])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\\n");let blob=new Blob(["\\uFEFF"+csv],{type:"text/csv;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="modelo_resposta_fornecedor_unimed.csv";a.click();URL.revokeObjectURL(a.href);}
+function downloadSupplierTemplate(){
+ if(typeof XLSX==="undefined"){alert("A biblioteca Excel não foi carregada. Atualize a página e tente novamente.");return}
+ const rows=[
+  ["UNIMED OBRAS | COTAÇÃO E EQUALIZAÇÃO"],
+  ["PLANILHA DE RESPOSTA DO FORNECEDOR"],
+  ["Preencha os campos em branco. Preserve os códigos e os 30 tópicos para permitir a importação automática."],
+  ["Razão social / nome da construtora:","PREENCHER AQUI"],
+  [],
+  ["Código","Tópico do escopo Unimed","Unidade de referência","Qtd. de referência Unimed","Status do tópico","Referência no orçamento da construtora (código e descrição)","Qtd. considerada pelo fornecedor","Preço unitário total (R$)","Ressalvas / exclusões / observações"],
+  ...services.map(x=>[String(x.code).padStart(2,"0"),x.desc,x.unit,x.qty,"Contemplado integralmente","","","",""])
+ ];
+ const ws=XLSX.utils.aoa_to_sheet(rows);
+ ws["!cols"]=[{wch:10},{wch:42},{wch:16},{wch:20},{wch:27},{wch:48},{wch:23},{wch:22},{wch:48}];
+ ws["!freeze"]={xSplit:0,ySplit:6};
+ ws["!autofilter"]={ref:"A6:I"+rows.length};
+ const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,ws,"Resposta do fornecedor");
+ const inst=[
+  ["ORIENTAÇÕES DE PREENCHIMENTO"],
+  ["1. Preencha a razão social / nome da construtora na célula B4."],
+  ["2. Preserve os códigos e a descrição dos 30 tópicos da Unimed."],
+  ["3. Selecione o status de cada tópico: Contemplado integralmente, Parcialmente contemplado ou Não contemplado."],
+  ["4. Informe a referência do orçamento da construtora (código e descrição). Se não houver, escreva Não contemplado."],
+  ["5. Informe a quantidade considerada e o preço unitário total, incluindo materiais, mão de obra e custos necessários à execução."],
+  ["6. Registre todas as ressalvas, exclusões e observações na última coluna."],
+  ["7. Não altere os nomes das colunas. A planilha será importada na aba Importação do Unimed Obras."]
+ ];
+ const wi=XLSX.utils.aoa_to_sheet(inst);wi["!cols"]=[{wch:120}];
+ XLSX.utils.book_append_sheet(wb,wi,"Instruções");
+ XLSX.writeFile(wb,"Modelo_Resposta_Fornecedor_Unimed.xlsx");
+}
 function sampleCSV(){let blob=new Blob(["codigo;descricao;unidade;quantidade\n01;Serviços preliminares;vb;1\n02;Administração local da obra;mês;10\n03;Demolições e retiradas;m²;350\n"],{type:"text/csv;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="modelo_orcamento_unimed.csv";a.click();URL.revokeObjectURL(a.href)}
 function downloadCSV(){let rows=[["codigo","descricao","unidade","quantidade"],...services.map(s=>[s.code,s.desc,s.unit,s.qty])];let blob=new Blob([rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n")],{type:"text/csv;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="escopo_unimed.csv";a.click();URL.revokeObjectURL(a.href)}
 render();
