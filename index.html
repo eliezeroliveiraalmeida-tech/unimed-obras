@@ -160,8 +160,8 @@ function downloadSupplierTemplate(){
   ["UNIMED OBRAS | COTAÇÃO E EQUALIZAÇÃO"],
   ["PLANILHA DE RESPOSTA DO FORNECEDOR"],
   ["Preencha os campos em branco. Preserve os códigos e os 30 tópicos para permitir a importação automática."],
-  ["Razão social / nome da construtora:","PREENCHER AQUI"],
   [],
+  ["Razão social / nome da construtora:","PREENCHER AQUI"],
   ["Código","Tópico do escopo Unimed","Unidade de referência","Qtd. de referência Unimed","Status do tópico","Referência no orçamento da construtora (código e descrição)","Qtd. considerada pelo fornecedor","Preço unitário total (R$)","Ressalvas / exclusões / observações"],
   ...services.map(x=>[String(x.code).padStart(2,"0"),x.desc,x.unit,x.qty,"Contemplado integralmente","","","",""])
  ];
@@ -173,7 +173,7 @@ function downloadSupplierTemplate(){
  XLSX.utils.book_append_sheet(wb,ws,"Resposta do fornecedor");
  const inst=[
   ["ORIENTAÇÕES DE PREENCHIMENTO"],
-  ["1. Preencha a razão social / nome da construtora na célula B4."],
+  ["1. Preencha a razão social / nome da construtora na célula B5."],
   ["2. Preserve os códigos e a descrição dos 30 tópicos da Unimed."],
   ["3. Selecione o status de cada tópico: Contemplado integralmente, Parcialmente contemplado ou Não contemplado."],
   ["4. Informe a referência do orçamento da construtora (código e descrição). Se não houver, escreva Não contemplado."],
