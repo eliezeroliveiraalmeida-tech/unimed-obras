@@ -30,7 +30,7 @@ input,select,textarea{border:1px solid #cbdcd1;border-radius:8px;padding:9px 10p
 <div class="card panel-metric" data-panel-filter="all" role="button" tabindex="0" style="border-top:4px solid #087A45" onclick="setPanelFilter('all')"><div class="metriclabel">Obras cadastradas</div><div class="metric" id="mCot">0</div></div>
 <div class="card panel-metric" data-panel-filter="concluidas" role="button" tabindex="0" style="border-top:4px solid #16A36A" onclick="setPanelFilter('concluidas')"><div class="metriclabel">Obras concluídas</div><div class="metric" id="mServ">0</div></div>
 <div class="card panel-metric" data-panel-filter="fluxo" role="button" tabindex="0" style="border-top:4px solid #3478C8" onclick="setPanelFilter('fluxo')"><div class="metriclabel">Recebimento de propostas e equalização</div><div class="metric" id="mProps">0</div></div>
-<div class="card panel-metric" data-panel-filter="aprovacao" role="button" tabindex="0" style="border-top:4px solid #D69A22" onclick="setPanelFilter('aprovacao')"><div class="metriclabel">Em processo de aprovação</div><div class="metric" id="mEq">0</div></div></div>
+<div class="card panel-metric" data-panel-filter="aprovacao" role="button" tabindex="0" style="border-top:4px solid #D69A22" onclick="setPanelFilter('aprovacao')"><div class="metriclabel">Em processo de aprovação</div><div class="metric" id="mEq">0</div></div><div class="card panel-metric" data-panel-filter="andamento" role="button" tabindex="0" style="border-top:4px solid #0F766E" onclick="setPanelFilter('andamento')"><div class="metriclabel">Obras em andamento</div><div class="metric" id="mAndamento">0</div></div></div>
 <div class="card"><h3>Consultar equalização por obra</h3><p class="small muted">Selecione uma obra para abrir diretamente seu comparativo de propostas.</p><div class="formgrid"><div><label>Obra</label><select id="panelProject" onchange="setSelectedProject(this.value)"><option value="">Selecione a obra</option></select></div><div style="display:flex;align-items:end"><button style="width:100%" onclick="openPanelEqualization()">Visualizar equalização da obra</button></div></div></div>
 <div class="card"><div class="row"><h3>Obras cadastradas</h3><span class="small muted" id="panelFilterLabel">Todas as obras</span></div><div style="overflow:auto"><table><thead><tr><th>Obra</th><th>Unidade</th><th>Tipo</th><th>Área (m²)</th><th>Status</th></tr></thead><tbody id="projectList"></tbody></table></div></div>
 <div class="toolbar"><button onclick="show('cotacoes')">+ Cadastrar nova obra</button></div></section>
@@ -80,14 +80,15 @@ const statuses=["Em andamento","Aguardando propostas","Em equalização","Em pro
 const concluded=projects.filter(p=>p.status==="Concluído");
 const inFlow=projects.filter(p=>["Aguardando propostas","Em equalização"].includes(p.status));
 const approval=projects.filter(p=>p.status==="Em processo de aprovação");
-const filters={all:projects,concluidas:concluded,fluxo:inFlow,aprovacao:approval};
+const ongoing=projects.filter(p=>p.status==="Em andamento");
+const filters={all:projects,concluidas:concluded,fluxo:inFlow,aprovacao:approval,andamento:ongoing};
 const visible=filters[panelFilter]||projects;
-const labels={all:"Todas as obras",concluidas:"Obras concluídas",fluxo:"Recebimento de propostas e equalização",aprovacao:"Obras em processo de aprovação"};
+const labels={all:"Todas as obras",concluidas:"Obras concluídas",fluxo:"Recebimento de propostas e equalização",aprovacao:"Obras em processo de aprovação",andamento:"Obras em andamento"};
 list.innerHTML=visible.map(p=>"<tr><td>"+esc(p.name)+"</td><td>"+esc(p.unit)+"</td><td>"+esc(p.type)+"</td><td>"+Number(p.area||0).toLocaleString("pt-BR")+"</td><td><select aria-label=\"Status da obra "+esc(p.name)+"\" onchange=\"updateProjectStatus('"+esc(p.id)+"',this.value)\">"+statuses.map(st=>"<option value=\""+st+"\" "+(p.status===st?"selected":"")+">"+st+"</option>").join("")+"</select></td></tr>").join("")||"<tr><td colspan=\"5\">Nenhuma obra encontrada neste filtro.</td></tr>";
 let el=document.getElementById("mCot");if(el)el.textContent=projects.length;
 let ms=document.getElementById("mServ");if(ms)ms.textContent=concluded.length;
 let pp=document.getElementById("mProps");if(pp)pp.textContent=inFlow.length;
-let eq=document.getElementById("mEq");if(eq)eq.textContent=approval.length;
+let eq=document.getElementById("mEq");if(eq)eq.textContent=approval.length;let ma=document.getElementById("mAndamento");if(ma)ma.textContent=ongoing.length;
 let label=document.getElementById("panelFilterLabel");if(label)label.textContent=labels[panelFilter]||labels.all;
 document.querySelectorAll("[data-panel-filter]").forEach(card=>card.classList.toggle("selected",card.dataset.panelFilter===panelFilter));
 }
