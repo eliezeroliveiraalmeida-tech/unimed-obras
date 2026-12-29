@@ -142,7 +142,7 @@ async function importCSV(){
   if(hi<0){alert("Não encontrei a tabela de resposta. Confira se a aba com os 30 tópicos da planilha Unimed foi preservada.");return}
   const h=rows[hi].map(headerKey);
   const col=(...names)=>h.findIndex(v=>names.some(n=>v===headerKey(n)||v.startsWith(headerKey(n))));
-  const cc=col("Código","Codigo"),cd=col("Tópico do escopo Unimed"),cs=col("Status do tópico"),cr=col("Referência no orçamento da construtora (código e descrição)","Referência no orçamento da construtora"),cq=col("Qtd. considerada pelo fornecedor","Quantidade considerada pelo fornecedor"),cp=col("Preço unitário total (R$)","Preço unitário total"),cn=col("Ressalvas / exclusões / observações","Ressalvas");
+  const cc=col("Código","Codigo"),cd=col("Tópico do escopo Unimed"),cs=col("Status do tópico"),cr=col("Referência no orçamento da construtora (ex.: 02.03 – Demolição de piso)","Referência no orçamento da construtora"),cq=col("Qtd. considerada pelo fornecedor","Quantidade considerada pelo fornecedor"),cp=col("Preço unitário total (R$)","Preço unitário total"),cn=col("Ressalvas / exclusões / observações","Ressalvas");
   if([cc,cd,cs,cr,cq,cp,cn].some(x=>x<0)){alert("Não foi possível identificar todas as colunas. Confira Código, Tópico, Status, Referência do orçamento, Quantidade, Preço unitário e Ressalvas.");return}
   if(!supplierFromFile){alert("Preencha a Razão social / nome da construtora na célula azul ao lado desse campo (aba Resposta do fornecedor).");return}
   for(const r of rows.slice(hi+1)){
@@ -168,10 +168,10 @@ async function downloadSupplierTemplate(){
   wb.creator="Unimed Obras | Cotação e Equalização";
   wb.subject="Planilha padronizada de resposta do fornecedor";
   wb.created=new Date();
-  const ws=wb.addWorksheet("Resposta do fornecedor",{views:[{state:"frozen",ySplit:12,showGridLines:false}]});
+  const ws=wb.addWorksheet("Resposta do fornecedor",{views:[{showGridLines:false}]});
   const green="087A45",dark="075B37",pale="EAF5EE",blue="EAF3FF",line="C9DCCF",ink="17352A",white="FFFFFF",amber="FFF4D6";
   const border={top:{style:"thin",color:{argb:"FFC9DCCF"}},bottom:{style:"thin",color:{argb:"FFC9DCCF"}},left:{style:"thin",color:{argb:"FFC9DCCF"}},right:{style:"thin",color:{argb:"FFC9DCCF"}}};
-  ws.columns=[{width:10},{width:34},{width:62},{width:11},{width:17},{width:24},{width:43},{width:21},{width:21},{width:18},{width:42}];
+  ws.columns=[{width:10},{width:34},{width:62},{width:11},{width:17},{width:24},{width:52},{width:21},{width:21},{width:18},{width:42}];
   const merge=(range,value)=>{ws.mergeCells(range);ws.getCell(range.split(":")[0]).value=value;};
   merge("A1:K1","UNIMED OBRAS | PLANILHA DE RESPOSTA DO FORNECEDOR");
   merge("A2:K2","Preencha somente os campos em azul-claro. As células com informações do escopo estão bloqueadas para preservar a estrutura da equalização.");
@@ -181,7 +181,7 @@ async function downloadSupplierTemplate(){
   merge("B7:C7","");merge("E7:K7","");
   [["A5","Razão social / nome da construtora"],["D5","CNPJ"],["G5","Responsável"],["A6","E-mail"],["D6","Telefone"],["G6","Data da proposta"],["A7","Prazo de execução (dias corridos)"],["D7","Condição de pagamento"]].forEach(([a,v])=>ws.getCell(a).value=v);
   merge("A9:K9","ATENÇÃO: informar o CUSTO TOTAL para execução completa de cada tópico, incluindo MATERIAIS + MÃO DE OBRA e todos os custos necessários (equipamentos, ferramentas, transporte, instalação, encargos, impostos, mobilização e administração).");
-  merge("A10:K10","Para cada tópico, informe o código e a descrição do(s) item(ns) correspondente(s) na sua planilha de orçamento. Se houver vários itens, liste todos. Se não estiver contemplado, selecione “Não contemplado” e explique nas ressalvas.");
+  merge("A10:K10","Na coluna “Referência no orçamento da construtora”, informe o código e a descrição do item correspondente da sua planilha. Exemplo: 02.03 – Demolição de piso. Se houver mais de um item, informe todos os códigos e descrições. Se não estiver contemplado, selecione “Não contemplado” e explique nas ressalvas.");
   const headers=["Código","Tópico do escopo Unimed","O que considerar (orientação)","Unidade","Qtd. referência Unimed","Status do tópico","Referência no orçamento da construtora (código e descrição)","Qtd. considerada pelo fornecedor","Preço unitário total (R$)","Preço total (R$)","Ressalvas / exclusões / observações"];
   ws.getRow(12).values=headers;
   const first=13;
@@ -239,7 +239,7 @@ async function downloadSupplierTemplate(){
    ["1. Identificação","Preencha os campos de identificação do fornecedor."],
    ["2. Condições comerciais","Informe o prazo total de execução em dias corridos e descreva a condição de pagamento proposta."],
    ["3. Status do tópico","Selecione uma das opções disponíveis na lista suspensa."],
-   ["4. Referência do orçamento","Informe o código e a descrição exata do(s) item(ns) da sua planilha que atende(m) ao tópico Unimed."],
+   ["4. Referência do orçamento","Informe o código e a descrição do item correspondente na sua planilha. Exemplo: 02.03 – Demolição de piso. Se o tópico Unimed corresponder a mais de um item do seu orçamento, informe todos os códigos e descrições."],
    ["5. Quantidades e preços","Informe a quantidade considerada e o preço unitário total. O preço total será calculado automaticamente."],
    ["6. Ressalvas","Descreva exclusões, diferenças de escopo, premissas, alternativas e itens não contemplados."],
    ["7. Proteção da planilha","As células do escopo e os cálculos estão bloqueados para evitar alterações acidentais. Somente os campos em azul-claro podem ser preenchidos."],
