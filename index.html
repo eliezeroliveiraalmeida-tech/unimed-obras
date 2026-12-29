@@ -13,12 +13,12 @@ main{max-width:1180px;margin:24px auto;padding:0 18px}.nav{display:flex;gap:7px;
 button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--g);color:white;font-weight:650;cursor:pointer}
 button:hover,.btn:hover{filter:brightness(.95)}button.secondary{background:white;color:var(--g);border:1px solid var(--line)}button.active{background:var(--g);color:white}
 h2{font-size:22px;margin:0 0 4px}h3{font-size:15px;margin:0 0 12px}.muted{color:var(--muted)}.sub{margin:0 0 18px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:14px;box-shadow:0 2px 8px #1231}
-.metric{font-size:26px;color:var(--g);font-weight:750;margin-top:5px}.metriclabel{font-size:12px;color:var(--muted)}.panel-metric{cursor:pointer;transition:box-shadow .15s,transform .15s}.panel-metric:hover{transform:translateY(-2px)}.panel-metric.selected{box-shadow:0 0 0 2px var(--g),0 2px 8px #1231}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:12px;box-shadow:0 2px 8px #1231}
+.metric{font-size:24px;color:var(--g);font-weight:750;margin-top:4px}.metriclabel{font-size:11px;line-height:1.3;color:var(--muted);min-height:29px}.panel-metric{cursor:pointer;transition:box-shadow .15s,transform .15s}.panel-metric:hover{transform:translateY(-2px)}.panel-metric.selected{box-shadow:0 0 0 2px var(--g),0 2px 8px #1231}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#edf6f0;color:#28523d;font-size:12px}td.num,th.num{text-align:right}
 input,select,textarea{border:1px solid #cbdcd1;border-radius:8px;padding:9px 10px;font:inherit;background:white;color:var(--ink);width:100%}label{display:block;font-size:12px;color:var(--muted);margin:9px 0 4px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#e8f5ed;color:#087a45;font-size:11px;font-weight:700}.warn{background:#fff4dc;color:#8b5a00}.danger{background:#fdeceb;color:#a22b24}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hide{display:none}.notice{background:#f0f7f2;border-left:4px solid var(--g);padding:12px;border-radius:7px;margin:12px 0}.filebox{border:1px dashed var(--g2);padding:24px;text-align:center;border-radius:12px;background:#f8fcf9}.small{font-size:11px}.right{text-align:right}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}main{padding:0 12px}th,td{padding:8px 6px;font-size:11px}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}} @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}main{padding:0 12px}th,td{padding:8px 6px;font-size:11px}}
 </style></head>
 <body>
 <header><div class="logo">U</div><div><h1>UNIMED OBRAS</h1><small>COTAÇÃO &amp; EQUALIZAÇÃO</small></div><span style="margin-left:auto;font-size:12px">AMBIENTE DE TESTE</span></header>
@@ -28,10 +28,10 @@ input,select,textarea{border:1px solid #cbdcd1;border-radius:8px;padding:9px 10p
 </div>
 <section id="painel"><h2>Painel de obras</h2><p class="sub">Resumo consolidado de todas as obras cadastradas. Clique nos indicadores para filtrar a lista abaixo.</p><div class="grid">
 <div class="card panel-metric" data-panel-filter="all" role="button" tabindex="0" style="border-top:4px solid #087A45" onclick="setPanelFilter('all')"><div class="metriclabel">Obras cadastradas</div><div class="metric" id="mCot">0</div></div>
-<div class="card panel-metric" data-panel-filter="fluxo" role="button" tabindex="0" style="border-top:4px solid #3478C8" onclick="setPanelFilter('fluxo')"><div class="metriclabel">Recebimento de propostas e equalização</div><div class="metric" id="mProps">0</div></div>
+<div class="card panel-metric" data-panel-filter="fluxo" role="button" tabindex="0" style="border-top:4px solid #3478C8" onclick="setPanelFilter('fluxo')"><div class="metriclabel">Em cotação e análise comercial</div><div class="metric" id="mProps">0</div></div>
 <div class="card panel-metric" data-panel-filter="aprovacao" role="button" tabindex="0" style="border-top:4px solid #D69A22" onclick="setPanelFilter('aprovacao')"><div class="metriclabel">Aguardando aprovação</div><div class="metric" id="mEq">0</div></div>
 <div class="card panel-metric" data-panel-filter="andamento" role="button" tabindex="0" style="border-top:4px solid #0F766E" onclick="setPanelFilter('andamento')"><div class="metriclabel">Obras em execução</div><div class="metric" id="mAndamento">0</div></div>
-<div class="card panel-metric" data-panel-filter="concluidas" role="button" tabindex="0" style="border-top:4px solid #16A36A" onclick="setPanelFilter('concluidas')"><div class="metriclabel">Obras concluídas</div><div class="metric" id="mServ">0</div></div></div>
+<div class="card panel-metric" data-panel-filter="concluidas" role="button" tabindex="0" style="border-top:4px solid #16A36A" onclick="setPanelFilter('concluidas')"><div class="metriclabel">Obras concluídas</div><div class="metric" id="mServ">0</div></div><div class="card panel-metric" data-panel-filter="suspensas" role="button" tabindex="0" style="border-top:4px solid #B7791F" onclick="setPanelFilter('suspensas')"><div class="metriclabel">Obras suspensas</div><div class="metric" id="mSuspensas">0</div></div><div class="card panel-metric" data-panel-filter="canceladas" role="button" tabindex="0" style="border-top:4px solid #B83232" onclick="setPanelFilter('canceladas')"><div class="metriclabel">Obras canceladas</div><div class="metric" id="mCanceladas">0</div></div></div>
 <div class="card"><h3>Consultar equalização por obra</h3><p class="small muted">Selecione uma obra para abrir diretamente seu comparativo de propostas.</p><div class="formgrid"><div><label>Obra</label><select id="panelProject" onchange="setSelectedProject(this.value)"><option value="">Selecione a obra</option></select></div><div style="display:flex;align-items:end"><button style="width:100%" onclick="openPanelEqualization()">Visualizar equalização da obra</button></div></div></div>
 <div class="card"><div class="row"><h3>Obras cadastradas</h3><span class="small muted" id="panelFilterLabel">Todas as obras</span></div><div style="overflow:auto"><table><thead><tr><th>Obra</th><th>Unidade</th><th>Tipo</th><th>Área (m²)</th><th>Status</th></tr></thead><tbody id="projectList"></tbody></table></div></div>
 <div class="toolbar"><button onclick="show('cotacoes')">+ Cadastrar nova obra</button></div></section>
@@ -83,14 +83,16 @@ const concluded=projects.filter(p=>p.status==="Concluída");
 const inFlow=projects.filter(p=>["Em cotação","Em análise comercial"].includes(p.status));
 const approval=projects.filter(p=>p.status==="Aguardando aprovação");
 const ongoing=projects.filter(p=>p.status==="Em execução");
-const filters={all:projects,concluidas:concluded,fluxo:inFlow,aprovacao:approval,andamento:ongoing};
+const suspended=projects.filter(p=>p.status==="Suspensa");
+const cancelled=projects.filter(p=>p.status==="Cancelada");
+const filters={all:projects,concluidas:concluded,fluxo:inFlow,aprovacao:approval,andamento:ongoing,suspensas:suspended,canceladas:cancelled};
 const visible=filters[panelFilter]||projects;
-const labels={all:"Todas as obras",concluidas:"Obras concluídas",fluxo:"Recebimento de propostas e equalização",aprovacao:"Obras aguardando aprovação",andamento:"Obras em execução"};
+const labels={all:"Todas as obras",concluidas:"Obras concluídas",fluxo:"Obras em cotação e análise comercial",aprovacao:"Obras aguardando aprovação",andamento:"Obras em execução",suspensas:"Obras suspensas",canceladas:"Obras canceladas"};
 list.innerHTML=visible.map(p=>"<tr><td>"+esc(p.name)+"</td><td>"+esc(p.unit)+"</td><td>"+esc(p.type)+"</td><td>"+Number(p.area||0).toLocaleString("pt-BR")+"</td><td><select aria-label=\"Status da obra "+esc(p.name)+"\" onchange=\"updateProjectStatus('"+esc(p.id)+"',this.value)\">"+statuses.map(st=>"<option value=\""+st+"\" "+(p.status===st?"selected":"")+">"+st+"</option>").join("")+"</select></td></tr>").join("")||"<tr><td colspan=\"5\">Nenhuma obra encontrada neste filtro.</td></tr>";
 let el=document.getElementById("mCot");if(el)el.textContent=projects.length;
 let ms=document.getElementById("mServ");if(ms)ms.textContent=concluded.length;
 let pp=document.getElementById("mProps");if(pp)pp.textContent=inFlow.length;
-let eq=document.getElementById("mEq");if(eq)eq.textContent=approval.length;let ma=document.getElementById("mAndamento");if(ma)ma.textContent=ongoing.length;
+let eq=document.getElementById("mEq");if(eq)eq.textContent=approval.length;let ma=document.getElementById("mAndamento");if(ma)ma.textContent=ongoing.length;let msp=document.getElementById("mSuspensas");if(msp)msp.textContent=suspended.length;let mca=document.getElementById("mCanceladas");if(mca)mca.textContent=cancelled.length;
 let label=document.getElementById("panelFilterLabel");if(label)label.textContent=labels[panelFilter]||labels.all;
 document.querySelectorAll("[data-panel-filter]").forEach(card=>card.classList.toggle("selected",card.dataset.panelFilter===panelFilter));
 }
