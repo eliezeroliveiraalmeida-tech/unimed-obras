@@ -78,7 +78,8 @@ let panelFilter="all";function setPanelFilter(filter){panelFilter=filter;renderP
 function renderPanel(){
 let list=document.getElementById("projectList");if(!list)return;
 const statuses=["Em cotação","Em análise comercial","Aguardando aprovação","Em execução","Concluída","Suspensa","Cancelada"];
-const legacyStatus={"Em andamento":"Em execução","Aguardando propostas":"Em cotação","Em equalização":"Em análise comercial","Em processo de aprovação":"Aguardando aprovação","Concluído":"Concluída"};let migrated=false;projects.forEach(p=>{if(legacyStatus[p.status]){p.status=legacyStatus[p.status];migrated=true;}});if(migrated)localStorage.setItem("uo_projects",JSON.stringify(projects));\nconst concluded=projects.filter(p=>p.status==="Concluída");
+const legacyStatus={"Em andamento":"Em execução","Aguardando propostas":"Em cotação","Em equalização":"Em análise comercial","Em processo de aprovação":"Aguardando aprovação","Concluído":"Concluída"};let migrated=false;projects.forEach(p=>{if(legacyStatus[p.status]){p.status=legacyStatus[p.status];migrated=true;}});if(migrated)localStorage.setItem("uo_projects",JSON.stringify(projects));
+const concluded=projects.filter(p=>p.status==="Concluída");
 const inFlow=projects.filter(p=>["Em cotação","Em análise comercial"].includes(p.status));
 const approval=projects.filter(p=>p.status==="Aguardando aprovação");
 const ongoing=projects.filter(p=>p.status==="Em execução");
