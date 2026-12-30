@@ -111,7 +111,7 @@ function renderMatrix(){renderRoundHistory();renderContract();renderSpecialtyCos
   const level=isCritical?"Crítico":attention?"Atenção":"Conforme";
   if(isCritical)critical++;if(attention||isCritical)issues++;
   if(level==="Conforme")conform++;
-  rows.push(`<tr><td><b>${esc(sv.code)}</b><br>${esc(sv.desc)}</td><td>${esc(name)}</td><td>${esc(status)}</td><td><b>${level}</b></td><td>${Number(sv.qty||0).toLocaleString("pt-BR")}</td><td>${q?Number(q.qty||0).toLocaleString("pt-BR"):"—"}</td><td>${esc(q?.budgetRef||"—")}</td><td>${esc(q?.materials||"Não informado")}</td><td>${esc(q?.labor||"Não informado")}</td><td>${esc(q?.equipment||"Não informado")}</td><td>${esc(q?.note||"—")}</td></tr>`);
+  rows.push(`<tr><td><b>${esc(sv.code)}</b><br>${esc(sv.desc)}</td><td>${esc(name)}</td><td>${esc(status)}</td><td><span class="pill ${level==="Crítico"?"danger":level==="Atenção"?"warn":""}">${level}</span></td><td>${Number(sv.qty||0).toLocaleString("pt-BR")}</td><td>${q?Number(q.qty||0).toLocaleString("pt-BR"):"—"}</td><td>${esc(q?.budgetRef||"—")}</td><td>${esc(q?.materials||"Não informado")}</td><td>${esc(q?.labor||"Não informado")}</td><td>${esc(q?.equipment||"Não informado")}</td><td>${esc(q?.note||"—")}</td></tr>`);
  }));
  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
  set("techCriticalCount",critical);set("techConformCount",conform);set("techIssueCount",issues);set("techMissingCount",missing);set("techPartialCount",partial);set("techQtyCount",qtyDiff);
