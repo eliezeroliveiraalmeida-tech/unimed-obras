@@ -162,7 +162,7 @@ async function importCSV(){
   const h=rows[hi].map(headerKey);
   const col=(...names)=>h.findIndex(v=>names.some(n=>v===headerKey(n)||v.startsWith(headerKey(n))));
   const cc=col("Código","Codigo"),cd=col("Tópico do escopo Unimed"),cs=col("Status do tópico"),cr=col("Referência no orçamento da construtora (ex.: 02.03 – Demolição de piso)","Referência no orçamento da construtora"),cq=col("Qtd. considerada pelo fornecedor","Quantidade considerada pelo fornecedor"),cp=col("Preço unitário total (R$)","Preço unitário total"),cn=col("Ressalvas / exclusões / observações","Ressalvas"),cdesc=col("Descrição do serviço conforme orçamento da construtora");
-  if([cc,cd,cs,cr,cq,cp,cn,cdesc].some(x=>x<0)){alert("Não foi possível identificar todas as colunas. Confira Código, Tópico, Status, Referência do orçamento, Quantidade, Preço unitário e Ressalvas.");return}
+  if([cc,cd,cs,cr,cq,cp,cn].some(x=>x<0)){alert("Não foi possível identificar todas as colunas. Confira Código, Tópico, Status, Referência do orçamento, Quantidade, Preço unitário e Ressalvas.");return}
   if(!supplierFromFile){alert("Preencha a Razão social / nome da construtora na célula azul ao lado desse campo (aba Resposta do fornecedor).");return}
   for(const r of rows.slice(hi+1)){
    const code=String(r[cc]??"").trim(),desc=String(r[cd]??"").trim();if(!/^\d{1,2}$/.test(code)||!desc)continue;
