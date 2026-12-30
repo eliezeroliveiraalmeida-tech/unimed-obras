@@ -205,7 +205,7 @@ async function downloadSupplierTemplate(){
   const first=13;
   currentServices.forEach((x,i)=>{
    const r=first+i;
-   ws.getRow(r).values=[String(x.code).padStart(2,"0"),x.desc,x.guidance||topicGuidance[x.desc]||"Considerar execução completa conforme escopo.",x.unit,x.qty,"Contemplado integralmente","","","",null,"","","","",""];
+   ws.getRow(r).values=[String(x.code).padStart(2,"0"),x.desc,x.guidance||topicGuidance[x.desc]||"Considerar execução completa conforme escopo.",x.unit,x.qty,"Contemplado integralmente","",x.qty,"",null,"","","Sim","Sim","Sim",""];
    ws.getCell("J"+r).value={formula:`IF(OR(H${r}="",I${r}=""),"",H${r}*I${r})`};
   });
   const totalRow=first+currentServices.length;
@@ -256,6 +256,8 @@ async function downloadSupplierTemplate(){
    ["",""],
    ["1. Identificação","Preencha os campos de identificação do fornecedor."],
    ["2. Condições comerciais","Informe o prazo total de execução em dias corridos e descreva a condição de pagamento proposta."],
+   ["3. Quantidade considerada","A quantidade do fornecedor já vem preenchida com a referência da Unimed. Altere somente se sua proposta considerar quantidade diferente e registre a justificativa em ressalvas."],
+   ["4. Inclusão de custos","Materiais, mão de obra, equipamentos, ferramentas e transporte vêm inicialmente marcados como Sim. Altere para Parcial, Não ou Não se aplica quando necessário e explique as exclusões ou condições nas observações."],
    ["3. Status do tópico","Selecione uma das opções disponíveis na lista suspensa."],
    ["4. Referência do orçamento","Informe o código e a descrição do item correspondente na sua planilha. Exemplo: 02.03 – Demolição de piso. Se o tópico Unimed corresponder a mais de um item do seu orçamento, informe todos os códigos e descrições."],["5. Descrição do serviço","Descreva o serviço conforme aparece no orçamento da construtora. Essa informação será usada para apoiar a análise de correspondência entre escopos."],
    ["5. Quantidades e preços","Informe a quantidade considerada e o preço unitário total. O preço total será calculado automaticamente."],
