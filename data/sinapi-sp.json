@@ -1,0 +1,14 @@
+{
+  "source": "IBGE/SIDRA",
+  "table": "2296",
+  "variable": "49",
+  "geography": {
+    "level": "UF",
+    "code": "35",
+    "name": "São Paulo"
+  },
+  "series": "Custo médio m² - número-índice",
+  "updatedAt": null,
+  "latestPeriod": null,
+  "observations": []
+}
